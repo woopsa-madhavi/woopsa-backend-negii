@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const list_controller_1 = require("../controllers/list.controller");
+const verifyToken_middleware_1 = __importDefault(require("../middlewares/verifyToken.middleware"));
+const catchAsync_1 = require("../utils/catchAsync");
+const express_1 = require("express");
+const router = (0, express_1.Router)();
+const listController = new list_controller_1.ListController();
+router.get('/salesCategoryList', verifyToken_middleware_1.default, (0, catchAsync_1.catchAsync)(listController.getSalesCategoryList.bind(listController)));
+router.get('/priceClassList', verifyToken_middleware_1.default, (0, catchAsync_1.catchAsync)(listController.getPriceClassList.bind(listController)));
+router.get('/productList', verifyToken_middleware_1.default, (0, catchAsync_1.catchAsync)(listController.getProductList.bind(listController)));
+router.get('/customerList', verifyToken_middleware_1.default, (0, catchAsync_1.catchAsync)(listController.getCustomerList.bind(listController)));
+router.get('/userList', verifyToken_middleware_1.default, (0, catchAsync_1.catchAsync)(listController.getUserList.bind(listController)));
+router.get('/salesRepList', verifyToken_middleware_1.default, (0, catchAsync_1.catchAsync)(listController.getSalesRepList.bind(listController)));
+router.get('/registerCustomerList', verifyToken_middleware_1.default, (0, catchAsync_1.catchAsync)(listController.getRegisterCustomerList.bind(listController)));
+router.get('/customerRouteList', verifyToken_middleware_1.default, (0, catchAsync_1.catchAsync)(listController.getCustomerRouteList.bind(listController)));
+exports.default = router;

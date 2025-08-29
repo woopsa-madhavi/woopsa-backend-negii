@@ -1,0 +1,34 @@
+Table Names from MMSQL Models
+==============================
+
+AR_Deposits
+AR_Details  
+AR_Definitions
+Cust_Authorized
+Cust_Pricing
+Cust_Receivables
+Customer
+Customer_Routes
+Delivery_Charge
+Distributor
+GetDiscount
+Inventory
+Inventory_QtyDiscounts
+Inventory_Specials
+Inventory_Status
+Inventory_Subclass
+Inventory_UPC
+Invoice_Terms
+Option_Defs_Values
+Order_Detail
+Order_Header
+Order_Header_Ext
+Price_Classes
+Sales_Categories
+SalesRep
+TaxRates_OTP
+Users
+Vendor
+
+Total Tables: 28
+

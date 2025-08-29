@@ -1,0 +1,103 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const catchAsync_1 = require("../utils/catchAsync");
+const manager_controller_1 = require("../controllers/manager.controller");
+const verifyUser_middleware_1 = __importDefault(require("../middlewares/verifyUser.middleware"));
+const request_body_interface_1 = require("../interfaces/request.body.interface");
+const upload_middleware_1 = require("../middlewares/upload.middleware");
+const test_validation_1 = require("../validations/test.validation");
+const validation_middleware_1 = require("../middlewares/validation.middleware");
+const manager_validation_1 = require("../validations/manager.validation");
+const setting_validation_1 = require("../validations/setting.validation");
+const retailer_validation_1 = require("../validations/retailer.validation");
+const router = (0, express_1.Router)();
+const managerController = new manager_controller_1.ManagerController();
+router.get('/profile', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getProfile.bind(managerController)));
+router.put('/loginDevice/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.updateRetailerLoginDevice.bind(managerController)));
+router.get('/loginDevice', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getRetailerLoginDevice.bind(managerController)));
+router.get('/customerList', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getCustomerList.bind(managerController)));
+router.post('/productList', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getProductList.bind(managerController)));
+router.post('/uploadProductImage', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('image'), (0, validation_middleware_1.validateRequest)(test_validation_1.uploadProductImageSchema), (0, catchAsync_1.catchAsync)(managerController.uploadProductImage.bind(managerController)));
+router.put('/updateProductImage/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('image'), (0, validation_middleware_1.validateRequest)(test_validation_1.uploadProductImageSchema), (0, catchAsync_1.catchAsync)(managerController.updateProductImage.bind(managerController)));
+router.post('/createBanner', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('image_url'), (0, catchAsync_1.catchAsync)(managerController.createBanner.bind(managerController)));
+router.put('/updateBanner/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('image_url'), (0, catchAsync_1.catchAsync)(managerController.updateBanner.bind(managerController)));
+router.get('/getBannerList', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getBannerList.bind(managerController)));
+router.delete('/deleteBanner/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.deleteBanner.bind(managerController)));
+router.get('/vendorList', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getVendorList.bind(managerController)));
+router.get('/accountReceivables', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getAccountReceivablesList.bind(managerController)));
+router.get('/product/:itemNumber', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getProductById.bind(managerController)));
+router.get('/retailerSignUp', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getRetailerSignUp.bind(managerController)));
+router.put('/updateRetailerSignUp/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.updateRetailerSignUp.bind(managerController)));
+router.get('/userList', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getUserList.bind(managerController)));
+router.post('/createUser', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(manager_validation_1.createUserSchema), (0, catchAsync_1.catchAsync)(managerController.createUser.bind(managerController)));
+router.put('/updateUser/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.updateUser.bind(managerController)));
+router.post('/createRolePermissions', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(manager_validation_1.rolePermissionRequestSchema), (0, catchAsync_1.catchAsync)(managerController.createRolePermissions.bind(managerController)));
+router.put('/updateRolePermissions', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(manager_validation_1.roleUdatePermissionRequestSchema), (0, catchAsync_1.catchAsync)(managerController.updateRolePermissions.bind(managerController)));
+router.get('/getUserRolePermissions/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getUserRolePermissions.bind(managerController)));
+router.post('/uploadWarehouseImage', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('image'), (0, catchAsync_1.catchAsync)(managerController.uploadWarehouseImage.bind(managerController)));
+router.get('/summary', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getAccountReceivableTotals.bind(managerController)));
+router.get('/warehouseContactDetails', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getWarehouseContactDetails.bind(managerController)));
+router.get('/orderHistory', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getOrderHistory.bind(managerController)));
+router.get('/orderHistoryByOrderNumber/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getOrderHistoryByOrderNumber.bind(managerController)));
+router.get('/homeSetting', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getHomeSetting.bind(managerController)));
+router.put('/updateHomeSetting', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(manager_validation_1.homeSettingsSchema), (0, catchAsync_1.catchAsync)(managerController.updateHomeSetting.bind(managerController)));
+router.post('/getProductInformation', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getProductInformation.bind(managerController)));
+router.get('/orderDeliveryStatus/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getOrderDeliveryStatus.bind(managerController)));
+//settings
+router.get('/warehouseSetting', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getWarehouseSetting.bind(managerController)));
+router.put('/updateSalesRepSetting', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(setting_validation_1.salesRepSchema), (0, catchAsync_1.catchAsync)(managerController.updateSalesRepSetting.bind(managerController)));
+router.put('/updateRetailerSetting', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(setting_validation_1.retailerSchema), (0, catchAsync_1.catchAsync)(managerController.updateRetailerSetting.bind(managerController)));
+router.put('/updateItemGlobalSetting', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(setting_validation_1.itemGlobalSchema), (0, catchAsync_1.catchAsync)(managerController.updateItemGlobalSetting.bind(managerController)));
+router.put('/updateWarehouseProfileSetting', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(setting_validation_1.warehouseProfileSchema), (0, catchAsync_1.catchAsync)(managerController.updateWarehouseProfileSetting.bind(managerController)));
+// ItemLimit CRUD routes
+router.post('/itemLimits', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(manager_validation_1.createItemLimitSchema), (0, catchAsync_1.catchAsync)(managerController.createItemLimit.bind(managerController)));
+router.get('/itemLimits', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getAllItemLimits.bind(managerController)));
+router.get('/itemLimits/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getItemLimitById.bind(managerController)));
+router.get('/itemLimits/itemNumber/:itemNumber', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getItemLimitByItemNumber.bind(managerController)));
+router.put('/itemLimits/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(manager_validation_1.updateItemLimitSchema), (0, catchAsync_1.catchAsync)(managerController.updateItemLimit.bind(managerController)));
+router.delete('/itemLimits/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.deleteItemLimit.bind(managerController)));
+// NotificationScheduler CRUD routes
+router.post('/notificationSchedulers', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(manager_validation_1.createNotificationSchedulerSchema), (0, catchAsync_1.catchAsync)(managerController.createNotificationScheduler.bind(managerController)));
+router.get('/notificationSchedulers', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(manager_validation_1.getNotificationSchedulerSchema), (0, catchAsync_1.catchAsync)(managerController.getAllNotificationSchedulers.bind(managerController)));
+router.get('/notificationSchedulers/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getNotificationSchedulerById.bind(managerController)));
+router.put('/notificationSchedulers/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, validation_middleware_1.validateRequest)(manager_validation_1.updateNotificationSchedulerSchema), (0, catchAsync_1.catchAsync)(managerController.updateNotificationScheduler.bind(managerController)));
+router.delete('/notificationSchedulers/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.deleteNotificationScheduler.bind(managerController)));
+router.get('/notificationSchedulers/user/:userId', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getNotificationSchedulersByUser.bind(managerController)));
+router.patch('/notificationSchedulers/:id/toggle', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.toggleNotificationSchedulerStatus.bind(managerController)));
+// support ticket
+router.get('/supportTicket/:status', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getSupportTicket.bind(managerController)));
+router.put('/supportTicket/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.updateSupportTicket.bind(managerController)));
+router.put('/setCustomerLimit/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.setCustomerLimit.bind(managerController)));
+// Link CRUD routes
+router.post('/links', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('logo'), (0, validation_middleware_1.validateRequest)(manager_validation_1.createLinkSchema), (0, catchAsync_1.catchAsync)(managerController.createLink.bind(managerController)));
+router.get('/links', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getAllLinks.bind(managerController)));
+router.get('/links/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getLinkById.bind(managerController)));
+router.put('/links/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('logo'), (0, catchAsync_1.catchAsync)(managerController.updateLink.bind(managerController)));
+router.delete('/links/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.deleteLink.bind(managerController)));
+router.patch('/links/:id/toggle', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.toggleLinkStatus.bind(managerController)));
+// Story CRUD routes
+router.post('/stories', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('media'), (0, validation_middleware_1.validateRequest)(manager_validation_1.createStorySchema), (0, catchAsync_1.catchAsync)(managerController.createStory.bind(managerController)));
+router.get('/stories', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getAllStories.bind(managerController)));
+router.get('/stories/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getStoryById.bind(managerController)));
+router.put('/stories/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('media'), (0, validation_middleware_1.validateRequest)(manager_validation_1.updateStorySchema), (0, catchAsync_1.catchAsync)(managerController.updateStory.bind(managerController)));
+router.delete('/stories/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.deleteStory.bind(managerController)));
+router.patch('/stories/:id/toggle', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.toggleStoryStatus.bind(managerController)));
+// RetailerProductCatalog CRUD routes
+router.post('/product-catalogs', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('attachment'), (0, validation_middleware_1.validateRequest)(retailer_validation_1.createRetailerProductCatalogSchema), (0, catchAsync_1.catchAsync)(managerController.createRetailerProductCatalog.bind(managerController)));
+router.get('/product-catalogs', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getAllRetailerProductCatalogs.bind(managerController)));
+router.put('/product-catalogs/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('attachment'), (0, validation_middleware_1.validateRequest)(retailer_validation_1.updateRetailerProductCatalogSchema), (0, catchAsync_1.catchAsync)(managerController.updateRetailerProductCatalog.bind(managerController)));
+router.delete('/product-catalogs/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.deleteRetailerProductCatalog.bind(managerController)));
+// WebView CRUD routes
+router.post('/webviews', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('image'), (0, validation_middleware_1.validateRequest)(manager_validation_1.createWebViewSchema), (0, catchAsync_1.catchAsync)(managerController.createWebView.bind(managerController)));
+router.get('/webviews', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getAllWebViews.bind(managerController)));
+router.get('/webviews/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getWebViewById.bind(managerController)));
+router.put('/webviews/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), upload_middleware_1.multerUpload.single('image'), (0, validation_middleware_1.validateRequest)(manager_validation_1.updateWebViewSchema), (0, catchAsync_1.catchAsync)(managerController.updateWebView.bind(managerController)));
+router.delete('/webviews/:id', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.deleteWebView.bind(managerController)));
+router.get('/webviews/section/:section', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getWebViewsBySection.bind(managerController)));
+router.get('/webviews/grouped', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getWebViewsGroupedBySection.bind(managerController)));
+router.get('/webviews/grouped/all', (0, verifyUser_middleware_1.default)(request_body_interface_1.ROLES.MANAGER), (0, catchAsync_1.catchAsync)(managerController.getAllWebViewsGrouped.bind(managerController)));
+exports.default = router;
